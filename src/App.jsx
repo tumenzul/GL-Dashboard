@@ -131,6 +131,7 @@ function DashboardApp() {
         onClose={() => setPhaseEditorOpen(false)}
         onSave={handleSavePhase}
         phase={editingPhase}
+        phases={activeSystemId ? (data.systems.find(s => s.id === activeSystemId)?.phases || []) : []}
       />
 
       {editingSystem && (
