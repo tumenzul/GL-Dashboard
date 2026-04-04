@@ -10,8 +10,9 @@ const statusIcons = {
 };
 
 export default function PhaseRow({ phase, isAdmin, onEdit, onDelete }) {
+  const isChild = !!phase.parentId;
   return (
-    <div className="flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group">
+    <div className={`flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group ${isChild ? 'ml-6 sm:ml-10 border-l-2 border-gray-200' : ''}`}>
       <div className="mt-0.5 shrink-0">{statusIcons[phase.status] || statusIcons['pending']}</div>
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap">
@@ -21,10 +22,12 @@ export default function PhaseRow({ phase, isAdmin, onEdit, onDelete }) {
         <div className="mt-1.5">
           <ProgressBar value={phase.progress} size="sm" />
         </div>
-        <div className="flex items-center gap-4 mt-1 text-xs text-gray-500">
-          <span>{phase.startDate} ~ {phase.endDate}</span>
-          {phase.notes && <span className="text-gray-400">| {phase.notes}</span>}
-        </div>
+        {(phase.startDate || phase.endDate || phase.notes) && (
+          <div className="flex items-center gap-4 mt-1 text-xs text-gray-500">
+            {(phase.startDate || phase.endDate) && <span>{phase.startDate} ~ {phase.endDate}</span>}
+            {phase.notes && <span className="text-gray-400">{phase.startDate || phase.endDate ? '| ' : ''}{phase.notes}</span>}
+          </div>
+        )}
       </div>
       {isAdmin && (
         <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">

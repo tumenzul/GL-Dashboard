@@ -9,9 +9,10 @@ const emptyPhase = {
   startDate: '',
   endDate: '',
   notes: '',
+  parentId: null,
 };
 
-export default function PhaseEditor({ isOpen, onClose, onSave, phase }) {
+export default function PhaseEditor({ isOpen, onClose, onSave, phase, phases = [] }) {
   const [form, setForm] = useState(emptyPhase);
 
   useEffect(() => {
@@ -45,6 +46,20 @@ export default function PhaseEditor({ isOpen, onClose, onSave, phase }) {
             className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
             required
           />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">Эцэг phase (Parent)</label>
+          <select
+            value={form.parentId || ''}
+            onChange={e => handleChange('parentId', e.target.value || null)}
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+          >
+            <option value="">-- Үндсэн phase --</option>
+            {phases.filter(p => !p.parentId && p.id !== phase?.id).map(p => (
+              <option key={p.id} value={p.id}>{p.name}</option>
+            ))}
+          </select>
         </div>
 
         <div className="grid grid-cols-2 gap-4">
