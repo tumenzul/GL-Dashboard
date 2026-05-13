@@ -5,6 +5,7 @@ import Footer from './components/layout/Footer';
 import OverviewCards from './components/dashboard/OverviewCards';
 import SystemSection from './components/dashboard/SystemSection';
 import StatusUpdatesFeed from './components/dashboard/StatusUpdatesFeed';
+import ExchangeRatesPanel from './components/dashboard/ExchangeRatesPanel';
 import AdminLogin from './components/admin/AdminLogin';
 import PhaseEditor from './components/admin/PhaseEditor';
 import SystemEditor from './components/admin/SystemEditor';
@@ -112,6 +113,9 @@ function DashboardApp() {
             />
           </div>
         ))}
+
+        {/* Exchange Rates */}
+        <ExchangeRatesPanel />
 
         {/* Status Updates */}
         <StatusUpdatesFeed isAdmin={isAdmin} />
